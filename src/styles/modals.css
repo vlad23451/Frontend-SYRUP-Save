@@ -1,0 +1,308 @@
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+  padding: 20px;
+  backdrop-filter: blur(var(--backdrop-blur, 4px));
+}
+
+.custom-modal-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.custom-modal {
+  background: var(--color-bg-secondary);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  padding: 28px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transition: background var(--transition);
+}
+
+
+.profile-modal {
+  max-width: 520px;
+}
+
+.profile-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.profile-modal-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.profile-modal-title h3 {
+  margin: 0;
+  font-size: 1.25em;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.profile-modal-sub {
+  color: var(--color-text-secondary);
+  font-size: 0.95em;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.profile-modal-body {
+  margin: 8px 0 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.custom-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.custom-modal-title {
+  color: var(--color-text);
+  font-size: calc(1.5em * var(--font-scale, 1));
+  font-weight: 600;
+  margin: 0;
+}
+
+.custom-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.custom-modal-close:hover {
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.custom-modal-content {
+  color: var(--color-text);
+  line-height: calc(1.6 * var(--font-scale, 1));
+  margin-bottom: 24px;
+}
+
+.custom-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.custom-modal-actions.center { justify-content: center; }
+.custom-modal-actions.no-divider { border-top: none; padding-top: 0; margin-top: 12px; }
+.custom-modal-actions.space-between .custom-modal-btn { flex: 1; }
+
+.custom-modal-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+}
+
+/* Neutral buttons inside modals should not inherit global button background */
+.custom-modal .custom-modal-btn:not(.confirm):not(.danger) {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.custom-modal .custom-modal-btn:not(.confirm):not(.danger):hover {
+  background: var(--interactive-hover-bg);
+}
+
+.custom-modal-btn.confirm {
+  background: var(--color-primary);
+  color: var(--color-btn-text);
+  border-color: var(--color-primary);
+}
+
+.custom-modal-btn.confirm:hover {
+  background: var(--color-btn-bg-hover);
+}
+
+.custom-modal-btn.cancel {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.custom-modal-btn.cancel:hover {
+  background: var(--color-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.custom-modal-btn.danger {
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}
+
+.custom-modal-btn.danger:hover {
+  background: #c82333;
+}
+
+.modal-loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-text-secondary);
+}
+
+.modal-error {
+  color: #dc3545;
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.2);
+  border-radius: var(--border-radius);
+  padding: 16px;
+  margin: 16px 0;
+  font-size: 1em;
+}
+
+/* Стили для поиска в модалках */
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  transition: width 0.3s ease;
+}
+
+.search-input-container.expanded {
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  color: var(--color-text-secondary);
+  z-index: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.search-icon:hover {
+  color: var(--color-primary);
+}
+
+.search-input-container input {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.search-input-container.expanded input {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.search-input-container input:focus ~ .search-icon {
+  color: var(--color-primary);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .custom-modal-backdrop {
+    padding: 10px;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+  
+  .custom-modal {
+    margin: 0;
+    padding: 20px;
+    max-width: 100%;
+    width: 100%;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  
+  .custom-modal-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .custom-modal-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+  
+  .custom-modal-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+  }
+  
+  .custom-modal-title {
+    font-size: calc(1.3em * var(--font-scale, 1));
+  }
+  
+  .custom-modal-content {
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  
+  .profile-modal {
+    max-width: 100%;
+  }
+  
+  .profile-modal-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .profile-modal-avatar {
+    width: 80px;
+    height: 80px;
+  }
+}

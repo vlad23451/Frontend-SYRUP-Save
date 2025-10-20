@@ -1,0 +1,32 @@
+import { useDockPosition } from './useDockPosition'
+import { useDockSearch } from './useDockSearch'
+import { useDockItems } from './useDockItems'
+
+export const useDockController = () => {
+  const { dockRef, innerRef, handleRef, styleDock } = useDockPosition()
+  const { isPeople, currentTab } = useDockSearch()
+  const { items,
+          isActivePath,
+          handleItemClick,
+          isAuthenticated,
+          isFollowingPage } = useDockItems({ isPeople })
+
+  const showBackButton = Boolean(window.__settingsSectionOpen)
+  const openSettings = () => window.dispatchEvent(new Event('open-settings'))
+
+  return {
+    dockRef,
+    innerRef,
+    handleRef,
+    styleDock,
+    items,
+    isActivePath,
+    isPeople,
+    isAuthenticated,
+    currentTab,
+    handleItemClick,
+    showBackButton,
+    openSettings,
+    isFollowingPage,
+  }
+}
